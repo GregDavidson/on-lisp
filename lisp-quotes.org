@@ -1,7 +1,27 @@
 * Lisp Quotes
 
-** 
+** XKCD
+- [[https://xkcd.com/224/][XKCD Lisp]]
+- [[https://xkcd.com/297/][XKCD Lisp Cycles]]
+** Scheme
+ #+BEGIN_QUOTE
+ Programming languages should be designed not by piling feature on top of
+ feature, but by removing the weaknesses and restrictions that make additional
+ features appear necessary. Scheme demonstrates that a very small number of
+ rules for forming expressions, with no restrictions on how they are composed,
+ suffice to form a practical and efficient programming language that is flexible
+ enough to support most of the major programming paradigms in use today.
+— Revised^n Reports on the Algorithmic Language Scheme (n ≥ 3, 1986–)
+ #+END_QUOTE
+** Alan Perlis
+Many Alan Perlis quotes are about Lisp or were inspired-by Lisp.
+- See [[https://github.com/GregDavidson/on-computing/blob/main/Computing-Resources/computing-quotes.org][Quotes (On-Computing)]]
+- See [[https://github.com/GregDavidson/computing-magic/blob/main/cm-quotes.org][Quotes (Computing Magic)]]
+
+** Misc Lisp Quotes
 
 "Lisp is a programmable programming language."
-
 - John Foderaro, CACM, September 1991
+
+"Lisp has jokingly been called 'the most intelligent way to misuse a computer'. I think that description is a great compliment because it transmits the full flavor of liberation: it has assisted a number of our most gifted fellow humans in thinking previously impossible thoughts."
+― Edsger W. Dijkstra 
