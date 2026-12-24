@@ -1,0 +1,44 @@
+* Lisp Elements
+
+What Makes Lisp Lisp?
+
+** [[file:symbolic-expressions.org][Symbolic Expressions]] as a Text Format (or Notation)
+
+- What human beings see when they're looking at Lisp code or data.
+- What human beings can write and present to a Lisp System.
+
+
+
+** Symbolic Expressions as a Data Structure
+
+There are lots of ways to represent code and data in a computer's memory.
+- These different ways can vary a great deal in efficiency!
+- What works best will be different for different kinds of computer
+  hardware.
+
+To be a good Lisp Programmer you need to have some intuitions for how
+Symbolic Expressions are represented in the computer.
+
+*** Understanding what's really going on in your computer
+
+**** An Path To A Simple Understanding
+
+- Start with these documents
+  - [[https://gregdavidson.github.io/on-computing/what-computers-are/][What Computers Are]]
+  - [[https://github.com/GregDavidson/on-computing/blob/main/composites.org][Custom Data Structures: Composites]]
+
+- Read up a bit on [[https://en.wikipedia.org/wiki/Machine_code][machine code]]
+
+**** To Be An Expert
+
+If you want to really understand what's going on in a computer you'll need to
+- Study some [[https://en.wikipedia.org/wiki/Machine_code][machine code]]
+- Do some [[https://en.wikipedia.org/wiki/Assembly_language][Assembly Language]] programming
+- Ways to represent code and data in computer memory.
+- Needs to be efficient for how computers work.
+  - 
+    - You can use
+    - but you have to understand what it represents!
+  - Now you're ready for
+    - [[https://docs.scheme.org/schintro/schintro_142.html][A Simple Scheme Compiler]]
+    - [[https://research.scheme.org/lambda-papers/][The Lambda Papers]]

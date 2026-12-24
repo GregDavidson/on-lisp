@@ -1,0 +1,9 @@
+* Symbolic Expressions As A Universal Text Notation
+
+TODO
+- Pull in a description from any of the places I've defined them!
+- Consider just linking to this file instead of that.
+
+Add an example of some nice simplifications
+- sxml
+- s-exps instead of json

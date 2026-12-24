@@ -1,0 +1,73 @@
+* How To Implement Lisp
+
+- This is what Steve Russel had to figure out around 1959 or so.
+- It required several strokes of genius.
+- Once it was well understood, anyone could do it.
+
+1. Symbolic Expressions as a Text Notation for Humans
+
+
+
+
+Elements of Russell's Invention
+- Symbolic Expressions :: a simpler alternative to McCarthy's M-Expressions
+  - Symbolic Expressions are easy for humans to read and write as text!
+- Russel Figured out to use Symbolic Expressions to represent
+  - Computer Data
+  - Computations, including Procedures
+- Russel wrote some procedures to work with Symbolic Expressions:
+  - read :: translates the external text notation into an efficient
+    internal representation as data in the computer's memory.
+  - write :: translates the internal data representation into human readable text
+  - eval :: Performs the computation represented by a Symbolic Expression
+  - apply :: Calls a procedure
+    - passing it its required arguments,
+    evaluating its "body" and returning its result value.
+  - gc :: Collects any computer memory no longer needed by the current
+    computation so it can be reused.  This is called /Garbage
+    Collection/.  Lisp automatically calls (gc) when memory is low,
+    but the programmer can also call it strategically.
+
+Given those five procedures, you can implement Lisp as a REPL:
+#+begin_src scheme
+  ; Lisp Read Evaluate Print Loop (REPL)
+  ; Evaluate all symbolic expressions in the provided text stream
+  ; - stream: an input stream of text characters or an interactive terminal
+  ;           defaults to the current default input stream, aka stdin
+  ; - last-value: the value of the last expression evaluated
+  ;               defaults to (void) representing no-value
+  ; - returns the last computed value
+  (define (lisp-repl (stream (current-input-port)) (last-value (void)))
+    (when (terminal? stream) (write "> ")) ; prompt for input
+    (let ( (s-exp (read stream)) )
+      (if (eof-object? s-exp)
+  	last-value
+  	(let ( (value (eval s-exp)) )
+  	  (if (error? value) (begin
+  			       (writeln value (current-error-port))
+  			       (lisp-repl stream (void)) )
+  	      (begin
+  		(when (terminal? stream) (writeln value stream))
+  		(lisp-repl stream value) ) ) ) ) ) )
+#+end_src
+
+Notes:
+- lisp-repl is a procedure written in Scheme (1975)
+- its definition is a single symbolic expression
+- it's argument stream defaults 
+- lisp-repl can take takes 0 to 2 arguments
+- (define (name argument...) body-expression...)
+  - is syntactic sugar which macro-expands to
+  - (define name (lambda argument...) body-expression...)
+- (let ( (symbol expression)... ) body-expression...)
+  - is syntactic sugar which macro-expands to
+  - ( (lambda (symbol...) body-expression...) expression... )
+- (begin expression...)
+  - is syntactic sugar which macro-expands to
+  - ( (lambda () expression...) )
+- (when test-expression expression...)
+  - is syntactic sugar which macro-expands to
+- (if test-expression (begin expression...) (void))
+- (define (writeln (output-stream (standard-output)))
+-    (write output-stream)
+-    (newline output-stream) )
